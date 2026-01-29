@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Luxury Pink Palette: Deep Rose and Soft Quartz */
+            --bg-color: #200a10d4; /* Very deep burgundy-black */
+            --accent-glow: rgba(203, 23, 50, 0.08); 
+            --text-main: #fce4ec; /* Softest pink-white */
+            --text-dim: #a78b91; /* Dusty rose grey */
+            --glass: rgba(45, 20, 25, 0.3); /* Dark translucent rose */
+            --border: rgba(255, 192, 203, 0.15); /* Delicate pink border */
+            --input-line: #5e3c43;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Ambient Background */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #1a0f12 0%, #12080a 100%);
+        }
+
+        .aura {
+            position: absolute;
+            width: 80vw;
+            height: 80vw;
+            /* Multi-layered pink glow */
+            background: radial-gradient(circle, rgba(219, 112, 147, 0.1) 0%, transparent 60%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: breathe 10s infinite ease-in-out;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.4; }
+            50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.7; }
+        }
+
+        /* Login Screen */
+        #auth-screen {
+            text-align: center;
+            transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10;
+        }
+
+        .input-group {
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--input-line);
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            padding: 10px;
+            text-align: center;
+            outline: none;
+            transition: all 0.6s ease;
+            width: 280px;
+            letter-spacing: 2px;
+        }
+
+        input:focus {
+            border-bottom: 1px solid var(--text-dim);
+            width: 320px;
+        }
+
+        .hint {
+            margin-top: 20px;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            height: 20px;
+            font-weight: 300;
+        }
+
+        /* Main Content */
+        #main-content {
+            display: none;
+            opacity: 0;
+            width: 90%;
+            max-width: 750px;
+            transition: opacity 2.5s ease;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 80px 50px;
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        .editorial-header {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.8rem;
+            font-style: italic;
+            letter-spacing: 4px;
+            color: var(--text-dim);
+            margin-bottom: 50px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .letter-body {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            line-height: 2;
+            color: var(--text-main);
+            min-height: 250px;
+            white-space: pre-wrap;
+            font-weight: 400;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 1px;
+            height: 1.2rem;
+            background: var(--text-dim);
+            margin-left: 4px;
+            animation: blink 1.2s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .minimal-symbol {
+            margin-top: 60px;
+            text-align: center;
+            opacity: 0.3;
+        }
+
+        .line {
+            width: 30px;
+            height: 1px;
+            background: var(--text-dim);
+            margin: 0 auto;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .glass-card { padding: 50px 25px; }
+            .letter-body { font-size: 1.1rem; line-height: 1.8; }
+            input { width: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg">
+        <div class="aura"></div>
+    </div>
+
+    <div id="auth-screen">
+        <h2 style="font-family: 'Playfair Display', serif; font-weight: 400; letter-spacing: 4px; color: var(--text-dim); text-transform: uppercase; font-size: 0.9rem;">Private Access</h2>
+        <div class="input-group">
+            <input type="password" id="passwordField" placeholder="Nickname" autocomplete="off">
+            <div id="message" class="hint">Identify yourself</div>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="glass-card">
+            <div class="editorial-header">A Private Note for You</div>
+            
+            <div class="letter-body" id="typewriterText"></div>
+            
+            <div class="minimal-symbol">
+                <div class="line"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CONFIG = {
+            password: "Momma", // SET YOUR NICKNAME HERE
+            speed: 60, 
+            letter: `My Dearest,
+
+There is a quiet elegance in the way you love, and a rare brilliance in the way you see the world. 
+
+I wanted to give you something as unique and intentional as the space you occupy in my heart. This isn't just a birthday wish; it's a small sanctuary built just for you—a reminder that you are seen, you are cherished, and you are deeply loved.
+
+Thank you for being the most beautiful part of my every day.
+
+Happy Birthday.
+
+Always, 
+Ife mhii.`
+        };
+
+        const authScreen = document.getElementById('auth-screen');
+        const mainContent = document.getElementById('main-content');
+        const passwordField = document.getElementById('passwordField');
+        const messageDisplay = document.getElementById('message');
+        const typewriterElement = document.getElementById('typewriterText');
+
+        passwordField.addEventListener('input', (e) => {
+            if (e.target.value.toLowerCase() === CONFIG.password.toLowerCase()) {
+                unlock();
+            }
+        });
+
+        function unlock() {
+            authScreen.style.opacity = '0';
+            setTimeout(() => {
+                authScreen.style.display = 'none';
+                mainContent.style.display = 'block';
+                setTimeout(() => {
+                    mainContent.style.opacity = '1';
+                    startTypewriter();
+                }, 100);
+            }, 1500);
+        }
+
+        function startTypewriter() {
+            let i = 0;
+            function type() {
+                if (i < CONFIG.letter.length) {
+                    typewriterElement.textContent += CONFIG.letter.charAt(i);
+                    i++;
+                    setTimeout(type, CONFIG.speed);
+                } else {
+                    const cursor = document.createElement('span');
+                    cursor.className = 'cursor';
+                    typewriterElement.appendChild(cursor);
+                }
+            }
+            type();
+        }
+    </script>
+</body>
+</html>
